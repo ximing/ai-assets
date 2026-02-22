@@ -1,0 +1,14 @@
+{
+  "extends": "@{{project_name}}/typescript-config/react-app.json",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/*"]
+    }
+  },
+  "include": ["src/**/*"],
+  "references": [
+    { "path": "./tsconfig.node.json" }
+  ]
+}

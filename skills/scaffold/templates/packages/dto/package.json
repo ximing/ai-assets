@@ -1,0 +1,39 @@
+{
+  "name": "@{{project_name}}/dto",
+  "version": "0.0.0",
+  "private": true,
+  "license": "BSL-1.1",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist/**"
+  ],
+  "scripts": {
+    "build": "rollup -c",
+    "dev": "rollup -c -w",
+    "lint": "eslint src/",
+    "lint:fix": "eslint src/ --fix",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@{{project_name}}/eslint-config": "workspace:*",
+    "@{{project_name}}/rollup-config": "workspace:*",
+    "@{{project_name}}/typescript-config": "workspace:*",
+    "@types/node": "^22.13.4",
+    "typescript": "^5.7.3"
+  },
+  "dependencies": {
+    "tslib": "2.8.1",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.14.1"
+  }
+}

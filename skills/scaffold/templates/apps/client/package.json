@@ -1,0 +1,34 @@
+{
+  "name": "@{{project_name}}/client",
+  "version": "0.1.0",
+  "private": true,
+  "license": "BSL-1.1",
+  "type": "module",
+  "main": "dist/main/index.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "pnpm build:web && pnpm build:electron",
+    "build:web": "cd ../web && pnpm build",
+    "build:electron": "vite build && tsc -b",
+    "dist": "electron-builder",
+    "dist:all": "electron-builder -mwl",
+    "dist:mac": "electron-builder --mac",
+    "dist:win": "electron-builder --win",
+    "dist:linux": "electron-builder --linux"
+  },
+  "dependencies": {
+    "electron-store": "^10.0.0",
+    "electron-updater": "^6.7.3"
+  },
+  "devDependencies": {
+    "@{{project_name}}/eslint-config": "workspace:*",
+    "@{{project_name}}/typescript-config": "workspace:*",
+    "@types/node": "^22.13.4",
+    "electron": "^40.6.0",
+    "electron-builder": "^26.0.12",
+    "typescript": "^5.7.3",
+    "vite": "^7.3.1",
+    "vite-plugin-electron": "^0.29.0",
+    "vite-plugin-electron-renderer": "^0.14.6"
+  }
+}

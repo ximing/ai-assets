@@ -1,0 +1,19 @@
+appId: com.{{project_name}}.client
+productName: {{project_name}}
+directories:
+  build: build
+  output: dist
+files:
+  - dist/**/*
+  - "!**/*.map"
+mac:
+  category: public.app-category.productivity
+  icon: build/icon.icns
+  target:
+    - dmg
+win:
+  target:
+    - nsis
+linux:
+  target:
+    - AppImage
